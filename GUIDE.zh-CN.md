@@ -1,19 +1,23 @@
-# OmniBCI GUI 标准版使用指南
+# OmniBCI GUI 使用指南
 
 [English](README.md) · [最新版](https://github.com/Omni-Intel/omnibci-gui-public/releases/latest) · [历史版本](https://github.com/Omni-Intel/omnibci-gui-public/releases)
 
 ## 下载与启动
 
-标准版支持八导和 32 导设备。两个平台均为 x86_64 架构，界面使用简体中文。
+v0.8.1 的三个版本均支持八导和 32 导设备，界面为简体中文。只需采集和录制时，选标准版即可。
 
-| 系统 | v0.8.1 下载 | 启动方式 |
-| --- | --- | --- |
-| Windows | [下载 EXE](https://github.com/Omni-Intel/omnibci-gui-public/releases/download/v0.8.1/omnibci-gui_v0.8.1_unified_x86_64-pc-windows-msvc.exe) | 双击运行 |
-| Linux | [下载 AppImage](https://github.com/Omni-Intel/omnibci-gui-public/releases/download/v0.8.1/omnibci-gui_v0.8.1_unified_x86_64-unknown-linux-gnu.AppImage) | 添加执行权限后运行 |
+| 版本 | 用途 | Windows x86_64 | Linux x86_64 |
+| --- | --- | --- | --- |
+| **标准版** | 采集、显示和录制 EEG | [EXE](https://github.com/Omni-Intel/omnibci-gui-public/releases/download/v0.8.1/omnibci-gui_v0.8.1_unified_x86_64-pc-windows-msvc.exe) | [AppImage](https://github.com/Omni-Intel/omnibci-gui-public/releases/download/v0.8.1/omnibci-gui_v0.8.1_unified_x86_64-unknown-linux-gnu.AppImage) |
+| **API Control** | 通过 HTTP API 控制设备和采集 | [EXE](https://github.com/Omni-Intel/omnibci-gui-public/releases/download/v0.8.1/omnibci-gui_v0.8.1_unified_api-control_x86_64-pc-windows-msvc.exe) | [AppImage](https://github.com/Omni-Intel/omnibci-gui-public/releases/download/v0.8.1/omnibci-gui_v0.8.1_unified_api-control_x86_64-unknown-linux-gnu.AppImage) |
+| **Forwarding** | 通过 LSL 或 WebSocket 转发实时数据 | [EXE](https://github.com/Omni-Intel/omnibci-gui-public/releases/download/v0.8.1/omnibci-gui_v0.8.1_unified_forwarding_x86_64-pc-windows-msvc.exe) | [AppImage](https://github.com/Omni-Intel/omnibci-gui-public/releases/download/v0.8.1/omnibci-gui_v0.8.1_unified_forwarding_x86_64-unknown-linux-gnu.AppImage) |
+
+- **API Control** 默认启动本机 HTTP 服务。打开 `http://127.0.0.1:8766/v1/status` 可查看状态，访问 `/v1/info/capabilities` 可查看支持的功能。
+- **Forwarding** 打开“工具 → Trigger / 转发”。使用 LSL 时勾选“LSL 实时输出”。使用 WebSocket 时先勾选“启用 Web API / Trigger”，再打开“WebSocket 实时转发”。WebSocket 客户端默认连接 `ws://127.0.0.1:8766/v1/stream`。如果需要通过 HTTP 控制设备，请选 API Control。
 
 可按 [校验方法](README.md#verify-the-download) 计算下载文件的 SHA-256，并与[校验清单](SHA256SUMS)中对应文件的值比对。GitHub 自动生成的 Source code 压缩包仅包含本仓库的文档和许可材料。
 
-在 Linux 下载目录中执行以下命令即可启动。
+Windows 下双击 EXE 即可启动。Linux 下在下载目录执行以下命令。示例使用标准版，其他版本请替换为实际下载的文件名。
 
 ```sh
 chmod +x omnibci-gui_v0.8.1_unified_x86_64-unknown-linux-gnu.AppImage

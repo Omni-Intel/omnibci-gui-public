@@ -1,6 +1,6 @@
 # License information
 
-OmniBCI GUI Standard includes the OmniBCI device library. Both use the [BSD 3-Clause license](../LICENSE). The following files provide the copyright and license notices for the third-party components used by v0.8.1.
+Each OmniBCI GUI edition includes the OmniBCI device library. Both use the [BSD 3-Clause license](../LICENSE). The following files provide the copyright and license notices for the third-party components used by the Standard, API Control and Forwarding editions of v0.8.1.
 
 | Component | Notices |
 | --- | --- |
