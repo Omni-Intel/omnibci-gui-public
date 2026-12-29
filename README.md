@@ -2,14 +2,20 @@
 
 [中文使用指南](GUIDE.zh-CN.md) · [Latest release](https://github.com/Omni-Intel/omnibci-gui-public/releases/latest) · [All versions](https://github.com/Omni-Intel/omnibci-gui-public/releases)
 
-OmniBCI GUI is a desktop application for acquiring, displaying and recording EEG signals. The Standard edition supports both EEG-8 and EEG-32 devices in one application. The interface is in Simplified Chinese.
+OmniBCI GUI is a desktop application for acquiring, displaying and recording EEG signals. All three editions support EEG-8 and EEG-32 devices. The interface is in Simplified Chinese.
 
-## Download v0.8.1 Standard
+## Download v0.8.1
 
-| Platform | Download | Launch |
-| --- | --- | --- |
-| Windows x86_64 | [Windows EXE](https://github.com/Omni-Intel/omnibci-gui-public/releases/download/v0.8.1/omnibci-gui_v0.8.1_unified_x86_64-pc-windows-msvc.exe) | Open the downloaded EXE. |
-| Linux x86_64 | [Linux AppImage](https://github.com/Omni-Intel/omnibci-gui-public/releases/download/v0.8.1/omnibci-gui_v0.8.1_unified_x86_64-unknown-linux-gnu.AppImage) | Mark the AppImage executable and open it. |
+| Edition | Use case | Windows x86_64 | Linux x86_64 |
+| --- | --- | --- | --- |
+| **Standard** | View and record EEG | [EXE](https://github.com/Omni-Intel/omnibci-gui-public/releases/download/v0.8.1/omnibci-gui_v0.8.1_unified_x86_64-pc-windows-msvc.exe) | [AppImage](https://github.com/Omni-Intel/omnibci-gui-public/releases/download/v0.8.1/omnibci-gui_v0.8.1_unified_x86_64-unknown-linux-gnu.AppImage) |
+| **API Control** | Control devices and acquisition over HTTP | [EXE](https://github.com/Omni-Intel/omnibci-gui-public/releases/download/v0.8.1/omnibci-gui_v0.8.1_unified_api-control_x86_64-pc-windows-msvc.exe) | [AppImage](https://github.com/Omni-Intel/omnibci-gui-public/releases/download/v0.8.1/omnibci-gui_v0.8.1_unified_api-control_x86_64-unknown-linux-gnu.AppImage) |
+| **Forwarding** | Stream live data via LSL or WebSocket | [EXE](https://github.com/Omni-Intel/omnibci-gui-public/releases/download/v0.8.1/omnibci-gui_v0.8.1_unified_forwarding_x86_64-pc-windows-msvc.exe) | [AppImage](https://github.com/Omni-Intel/omnibci-gui-public/releases/download/v0.8.1/omnibci-gui_v0.8.1_unified_forwarding_x86_64-unknown-linux-gnu.AppImage) |
+
+Open the EXE on Windows. On Linux, mark the AppImage executable before opening it.
+
+- **API Control** starts a local HTTP service at `http://127.0.0.1:8766` by default. Open `http://127.0.0.1:8766/v1/status` to check that it is running.
+- **Forwarding** provides LSL and WebSocket output. Open **工具 → Trigger / 转发**. For LSL, select **LSL 实时输出**. For WebSocket, select **启用 Web API / Trigger**, then **WebSocket 实时转发**. The default WebSocket address is `ws://127.0.0.1:8766/v1/stream`. HTTP device control is available only in API Control.
 
 [Release notes](https://github.com/Omni-Intel/omnibci-gui-public/releases/tag/v0.8.1) · [SHA-256 checksums](SHA256SUMS)
 
@@ -29,7 +35,7 @@ For hardware triggers over BLE on EEG-8 V1 and V2 running firmware 3.x, select V
 
 ## Verify the download
 
-Run the command for your platform in the download folder. Compare the result with the matching filename in [SHA256SUMS](SHA256SUMS).
+Run the command for your platform in the download folder. These examples use Standard. For other editions, substitute the downloaded filename. Compare the result with the matching filename in [SHA256SUMS](SHA256SUMS).
 
 **Windows PowerShell**
 
