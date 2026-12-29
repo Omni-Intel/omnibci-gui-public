@@ -1,2 +1,48 @@
-# omnibci-gui-public
-Official OmniBCI GUI downloads, release notes and user guides.
+# OmniBCI GUI
+
+[中文使用指南](GUIDE.zh-CN.md) · [Latest release](https://github.com/Omni-Intel/omnibci-gui-public/releases/latest) · [All versions](https://github.com/Omni-Intel/omnibci-gui-public/releases)
+
+OmniBCI GUI is a desktop application for acquiring, displaying and recording EEG signals. The Standard edition supports both EEG-8 and EEG-32 devices in one application. The interface is in Simplified Chinese.
+
+## Download v0.8.1 Standard
+
+| Platform | Download | Launch |
+| --- | --- | --- |
+| Windows x86_64 | [Windows EXE](https://github.com/Omni-Intel/omnibci-gui-public/releases/download/v0.8.1/omnibci-gui_v0.8.1_unified_x86_64-pc-windows-msvc.exe) | Open the downloaded EXE. |
+| Linux x86_64 | [Linux AppImage](https://github.com/Omni-Intel/omnibci-gui-public/releases/download/v0.8.1/omnibci-gui_v0.8.1_unified_x86_64-unknown-linux-gnu.AppImage) | Mark the AppImage executable and open it. |
+
+[Release notes](https://github.com/Omni-Intel/omnibci-gui-public/releases/tag/v0.8.1) · [SHA-256 checksums](SHA256SUMS)
+
+GitHub's automatic source archives contain the download documentation and notices. Choose the EXE or AppImage above to run the application.
+
+## Connect a device
+
+> [!WARNING]
+> Use battery power and appropriate electrical isolation for human EEG acquisition. Never connect a person to an unisolated USB or mains-powered circuit.
+
+1. Open **设备 → 连接设备…** and select the correct connection type.
+2. For EEG-8, choose the USB data port or BLE. For EEG-32, choose the USB data port or the ESB receiver. When using the receiver, select the target board after connecting to it.
+3. Refresh the list, connect and verify the board identity and sample rate. Close any other application using the same device.
+4. Choose a recording folder in **录制目录**. Click **开始采集** to start acquisition. Click **停止采集** and wait for the recording to finish before disconnecting.
+
+For hardware triggers over BLE on EEG-8 V1 and V2 running firmware 3.x, select V4. V5 carries EEG only. V0 has no external trigger input.
+
+## Verify the download
+
+Run the command for your platform in the download folder. Compare the result with the matching filename in [SHA256SUMS](SHA256SUMS).
+
+**Windows PowerShell**
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\omnibci-gui_v0.8.1_unified_x86_64-pc-windows-msvc.exe'
+```
+
+**Linux**
+
+```sh
+sha256sum omnibci-gui_v0.8.1_unified_x86_64-unknown-linux-gnu.AppImage
+```
+
+## Licenses
+
+[OmniBCI license](LICENSE) · [Third-party notices](notices/README.md)
