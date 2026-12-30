@@ -1,4 +1,4 @@
-OmniBCI GUI 0.8.1 for Linux x86_64
+OmniBCI GUI 0.8.2 for Linux x86_64
 
 AppImage runtime source and build instructions
 https://github.com/AppImage/type2-runtime/commit/fedfad5

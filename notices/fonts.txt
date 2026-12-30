@@ -1,4 +1,4 @@
-OmniBCI GUI 0.8.1
+OmniBCI GUI 0.8.2
 Font notices
 
 Hack-Regular.ttf (Windows and Linux)
