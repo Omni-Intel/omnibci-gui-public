@@ -4,13 +4,13 @@
 
 ## 下载与启动
 
-v0.8.1 的三个版本均支持八导和 32 导设备，界面为简体中文。只需采集和录制时，选标准版即可。
+v0.8.2 的三个版本均支持八导和 32 导设备，界面为简体中文。只需采集和录制时，选标准版即可。
 
 | 版本 | 用途 | Windows x86_64 | Linux x86_64 |
 | --- | --- | --- | --- |
-| **标准版** | 采集、显示和录制 EEG | [EXE](https://github.com/Omni-Intel/omnibci-gui-public/releases/download/v0.8.1/omnibci-gui_v0.8.1_unified_x86_64-pc-windows-msvc.exe) | [AppImage](https://github.com/Omni-Intel/omnibci-gui-public/releases/download/v0.8.1/omnibci-gui_v0.8.1_unified_x86_64-unknown-linux-gnu.AppImage) |
-| **API Control** | 通过 HTTP API 控制设备和采集 | [EXE](https://github.com/Omni-Intel/omnibci-gui-public/releases/download/v0.8.1/omnibci-gui_v0.8.1_unified_api-control_x86_64-pc-windows-msvc.exe) | [AppImage](https://github.com/Omni-Intel/omnibci-gui-public/releases/download/v0.8.1/omnibci-gui_v0.8.1_unified_api-control_x86_64-unknown-linux-gnu.AppImage) |
-| **Forwarding** | 通过 LSL 或 WebSocket 转发实时数据 | [EXE](https://github.com/Omni-Intel/omnibci-gui-public/releases/download/v0.8.1/omnibci-gui_v0.8.1_unified_forwarding_x86_64-pc-windows-msvc.exe) | [AppImage](https://github.com/Omni-Intel/omnibci-gui-public/releases/download/v0.8.1/omnibci-gui_v0.8.1_unified_forwarding_x86_64-unknown-linux-gnu.AppImage) |
+| **标准版** | 采集、显示和录制 EEG | [EXE](https://github.com/Omni-Intel/omnibci-gui-public/releases/download/v0.8.2/omnibci-gui_v0.8.2_unified_x86_64-pc-windows-msvc.exe) | [AppImage](https://github.com/Omni-Intel/omnibci-gui-public/releases/download/v0.8.2/omnibci-gui_v0.8.2_unified_x86_64-unknown-linux-gnu.AppImage) |
+| **API Control** | 通过 HTTP API 控制设备和采集 | [EXE](https://github.com/Omni-Intel/omnibci-gui-public/releases/download/v0.8.2/omnibci-gui_v0.8.2_unified_api-control_x86_64-pc-windows-msvc.exe) | [AppImage](https://github.com/Omni-Intel/omnibci-gui-public/releases/download/v0.8.2/omnibci-gui_v0.8.2_unified_api-control_x86_64-unknown-linux-gnu.AppImage) |
+| **Forwarding** | 通过 LSL 或 WebSocket 转发实时数据 | [EXE](https://github.com/Omni-Intel/omnibci-gui-public/releases/download/v0.8.2/omnibci-gui_v0.8.2_unified_forwarding_x86_64-pc-windows-msvc.exe) | [AppImage](https://github.com/Omni-Intel/omnibci-gui-public/releases/download/v0.8.2/omnibci-gui_v0.8.2_unified_forwarding_x86_64-unknown-linux-gnu.AppImage) |
 
 - **API Control** 默认启动本机 HTTP 服务。打开 `http://127.0.0.1:8766/v1/status` 可查看状态，访问 `/v1/info/capabilities` 可查看支持的功能。
 - **Forwarding** 打开“工具 → Trigger / 转发”。使用 LSL 时勾选“LSL 实时输出”。使用 WebSocket 时先勾选“启用 Web API / Trigger”，再打开“WebSocket 实时转发”。WebSocket 客户端默认连接 `ws://127.0.0.1:8766/v1/stream`。如果需要通过 HTTP 控制设备，请选 API Control。
@@ -20,8 +20,8 @@ v0.8.1 的三个版本均支持八导和 32 导设备，界面为简体中文。
 Windows 下双击 EXE 即可启动。Linux 下在下载目录执行以下命令。示例使用标准版，其他版本请替换为实际下载的文件名。
 
 ```sh
-chmod +x omnibci-gui_v0.8.1_unified_x86_64-unknown-linux-gnu.AppImage
-./omnibci-gui_v0.8.1_unified_x86_64-unknown-linux-gnu.AppImage
+chmod +x omnibci-gui_v0.8.2_unified_x86_64-unknown-linux-gnu.AppImage
+./omnibci-gui_v0.8.2_unified_x86_64-unknown-linux-gnu.AppImage
 ```
 
 ## 连接与录制
@@ -42,7 +42,7 @@ chmod +x omnibci-gui_v0.8.1_unified_x86_64-unknown-linux-gnu.AppImage
 
 ### EEG-8 使用提示
 
-- V1、V2 通过 BLE 录制硬件触发时选择 V4。V5 仅传输 EEG。V0 没有外部触发输入。
+- EEG-8 固件 3.1.0 起使用 BLE V6。V1、V2 通过 USB 或 BLE 采集时自动记录硬件触发。V0 没有外部触发输入。旧固件由软件自动选择兼容格式。
 - 3.x 固件支持选择已启用的通道进行单次或连续测量。先停止采集和录制，使用 SRB1 参考，确认设备处于正常 EEG 输入模式并关闭在线脱落检测。
 - 从 USB 切换到 BLE 前，先停止采集并断开串口，让设备恢复广播，再刷新 BLE 列表。
 
@@ -50,4 +50,4 @@ chmod +x omnibci-gui_v0.8.1_unified_x86_64-unknown-linux-gnu.AppImage
 
 确认选中主板的数据口，检查其他采集程序是否占用了设备。若刚刚更换连接方式，请重新扫描并核对设备身份。若身份校验失败，请核对设备与固件版本后重新连接。
 
-[版本说明](https://github.com/Omni-Intel/omnibci-gui-public/releases/tag/v0.8.1) · [软件许可](LICENSE) · [第三方声明](notices/README.md)
+[版本说明](https://github.com/Omni-Intel/omnibci-gui-public/releases/tag/v0.8.2) · [软件许可](LICENSE) · [第三方声明](notices/README.md)

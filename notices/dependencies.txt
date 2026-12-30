@@ -1,4 +1,4 @@
-OmniBCI GUI 0.8.1 (Standard, API Control and Forwarding)
+OmniBCI GUI 0.8.2 (Standard, API Control and Forwarding)
 Rust dependency notices for Windows and Linux x86_64
 
 The index covers normal dependencies across all three editions. The platform
